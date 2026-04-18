@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>مخطط البدائل والمقترحات عند تعثر المبادرة</title>
+
+  <style>
+
+    :root{
+
+      --bg:#f4f7fb;
+
+      --card:#ffffff;
+
+      --primary:#123b6d;
+
+      --secondary:#1d5ea8;
+
+      --gold:#d4a24c;
+
+      --text:#1f2937;
+
+      --muted:#6b7280;
+
+      --border:#dbe3ef;
+
+      --green:#16a34a;
+
+      --orange:#ea580c;
+
+      --red:#dc2626;
+
+      --purple:#7c3aed;
+
+      --shadow:0 14px 36px rgba(18,59,109,.12);
+
+      --radius:24px;
+
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+
+      margin:0;
+
+      font-family:Tahoma,Arial,sans-serif;
+
+      background:linear-gradient(180deg,#eef4fb,#f9fbff);
+
+      color:var(--text);
+
+    }
+
+    .wrap{
+
+      width:min(1450px,95%);
+
+      margin:24px auto 40px;
+
+    }
+
+    .hero{
+
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+
+      color:#fff;
+
+      border-radius:28px;
+
+      padding:28px 24px;
+
+      text-align:center;
+
+      box-shadow:var(--shadow);
+
+      margin-bottom:24px;
+
+    }
+
+    .hero h1{
+
+      margin:0 0 8px;
+
+      font-size:clamp(28px,4vw,46px);
+
+      line-height:1.4;
+
+    }
+
+    .hero p{
+
+      margin:0;
+
+      color:#eaf2ff;
+
+      font-size:16px;
+
+    }
+
+    .center-box{
+
+      background:linear-gradient(135deg,#fff7e8,#ffffff);
+
+      border:2px solid rgba(212,162,76,.35);
+
+      border-radius:26px;
+
+      padding:22px;
+
+      text-align:center;
+
+      box-shadow:var(--shadow);
+
+      margin:0 auto 26px;
+
+      width:min(760px,100%);
+
+      position:relative;
+
+      z-index:2;
+
+    }
+
+    .center-box .icon{
+
+      font-size:42px;
+
+      margin-bottom:8px;
+
+    }
+
+    .center-box h2{
+
+      margin:0 0 8px;
+
+      color:var(--primary);
+
+      font-size:28px;
+
+    }
+
+    .center-box p{
+
+      margin:0;
+
+      color:var(--muted);
+
+      line-height:1.9;
+
+    }
+
+    .diagram{
+
+      position:relative;
+
+      display:grid;
+
+      grid-template-columns:repeat(2,1fr);
+
+      gap:18px;
+
+    }
+
+    .diagram::before{
+
+      content:"";
+
+      position:absolute;
+
+      top:-18px;
+
+      left:50%;
+
+      width:4px;
+
+      height:42px;
+
+      transform:translateX(-50%);
+
+      background:linear-gradient(180deg,var(--gold),var(--secondary));
+
+      border-radius:999px;
+
+    }
+
+    .card{
+
+      background:var(--card);
+
+      border:1px solid var(--border);
+
+      border-radius:24px;
+
+      padding:18px;
+
+      box-shadow:var(--shadow);
+
+      position:relative;
+
+      overflow:hidden;
+
+      min-height:220px;
+
+    }
+
+    .card::after{
+
+      content:"";
+
+      position:absolute;
+
+      inset:0;
+
+      background:linear-gradient(180deg,rgba(18,59,109,.03),transparent 36%);
+
+      pointer-events:none;
+
+    }
+
+    .head{
+
+      display:flex;
+
+      align-items:center;
+
+      gap:12px;
+
+      margin-bottom:10px;
+
+      position:relative;
+
+      z-index:1;
+
+    }
+
+    .bubble{
+
+      width:56px;
+
+      height:56px;
+
+      min-width:56px;
+
+      border-radius:18px;
+
+      display:grid;
+
+      place-items:center;
+
+      color:#fff;
+
+      font-size:28px;
+
+      font-weight:700;
+
+      box-shadow:0 10px 24px rgba(0,0,0,.10);
+
+    }
+
+    .b1{background:linear-gradient(135deg,var(--green),#34d399)}
+
+    .b2{background:linear-gradient(135deg,var(--orange),#fb923c)}
+
+    .b3{background:linear-gradient(135deg,var(--purple),#a78bfa)}
+
+    .b4{background:linear-gradient(135deg,var(--red),#f87171)}
+
+    .b5{background:linear-gradient(135deg,var(--secondary),#60a5fa)}
+
+    .b6{background:linear-gradient(135deg,var(--gold),#e7c47c); color:#fff}
+
+    .title{
+
+      margin:0;
+
+      color:var(--primary);
+
+      font-size:21px;
+
+      line-height:1.5;
+
+      font-weight:700;
+
+    }
+
+    .desc{
+
+      position:relative;
+
+      z-index:1;
+
+      margin:0 0 8px;
+
+      color:var(--muted);
+
+      font-size:14px;
+
+      line-height:1.9;
+
+    }
+
+    ul{
+
+      position:relative;
+
+      z-index:1;
+
+      margin:0;
+
+      padding:0 20px 0 0;
+
+    }
+
+    li{
+
+      margin-bottom:6px;
+
+      line-height:1.9;
+
+      font-size:14px;
+
+    }
+
+    .footer{
+
+      margin-top:26px;
+
+      background:linear-gradient(135deg,var(--primary),#0c2a4b);
+
+      color:#fff;
+
+      border-radius:24px;
+
+      padding:20px;
+
+      text-align:center;
+
+      box-shadow:var(--shadow);
+
+    }
+
+    .footer strong{
+
+      display:block;
+
+      font-size:22px;
+
+      margin-bottom:6px;
+
+    }
+
+    .footer span{
+
+      color:#e5efff;
+
+      font-size:15px;
+
+    }
+
+    @media(max-width:950px){
+
+      .diagram{grid-template-columns:1fr}
+
+      .diagram::before{display:none}
+
+    }
+
+    @media print{
+
+      body{background:#fff}
+
+      .hero,.card,.center-box,.footer{box-shadow:none}
+
+      .wrap{width:100%;margin:0}
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <section class="hero">
+
+      <h1>مخطط البدائل والمقترحات عند تعثر المبادرة</h1>
+
+      <p>منظومة حلول مرنة تضمن استمرارية العمل وتقليل أثر المخاطر وتسريع المعالجة</p>
+
+    </section>
+
+    <section class="center-box">
+
+      <div class="icon">⚙️</div>
+
+      <h2>عند تعثر المبادرة</h2>
+
+      <p>
+
+        يتم تفعيل بدائل تشغيلية ومقترحات تطويرية مرنة وفق طبيعة التعثر، بهدف المحافظة على الاستمرارية،
+
+        ورفع الكفاءة، وتسريع المعالجة، وتقليل الفجوة بين المستهدف والمتحقق.
+
+      </p>
+
+    </section>
+
+    <section class="diagram">
+
+      <article class="card">
+
+        <div class="head">
+
+          <div class="bubble b1">🗓️</div>
+
+          <h3 class="title">بدائل التنفيذ والجدولة</h3>
+
+        </div>
+
+        <p class="desc">حلول مرتبطة بإعادة تنظيم المسار التنفيذي للمبادرة.</p>
+
+        <ul>
+
+          <li>تعديل آلية التنفيذ وفق المستجدات.</li>
+
+          <li>إعادة جدولة المراحل والأولويات.</li>
+
+          <li>تقليص نطاق التطبيق مرحليًا.</li>
+
+          <li>إطلاق نسخة تجريبية محسنة قبل التوسع الكامل.</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <div class="head">
+
+          <div class="bubble b2">💻</div>
+
+          <h3 class="title">بدائل تقنية وتشغيلية</h3>
+
+        </div>
+
+        <p class="desc">خيارات تقنية بديلة عند ضعف الكفاءة أو ارتفاع التعقيد.</p>
+
+        <ul>
+
+          <li>استبدال الأدوات التقنية بأدوات أكثر كفاءة.</li>
+
+          <li>التحول إلى نماذج رقمية أبسط عند الحاجة.</li>
+
+          <li>تفعيل أدوات دعم فني أسرع وأكثر فاعلية.</li>
+
+          <li>تحديث بيئة العمل الرقمية بما يضمن الاستقرار.</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <div class="head">
+
+          <div class="bubble b3">👥</div>
+
+          <h3 class="title">بدائل الموارد البشرية والتمكين</h3>
+
+        </div>
+
+        <p class="desc">حلول تعالج جوانب الجاهزية البشرية والأدوار التنفيذية.</p>
+
+        <ul>
+
+          <li>إعادة توزيع الموارد البشرية والمهام.</li>
+
+          <li>تحديد بدائل جاهزة لشاغلي الأدوار الحرجة.</li>
+
+          <li>تكثيف التدريب والدعم الفني للمستفيدين.</li>
+
+          <li>رفع الجاهزية التشغيلية بتمكين فرق العمل.</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <div class="head">
+
+          <div class="bubble b4">🚨</div>
+
+          <h3 class="title">خطة الإنقاذ العاجلة</h3>
+
+        </div>
+
+        <p class="desc">إجراءات سريعة بزمن محدد ومسؤوليات واضحة عند ارتفاع مستوى التعثر.</p>
+
+        <ul>
+
+          <li>اعتماد خطة إنقاذ تشغيلية عاجلة.</li>
+
+          <li>تحديد أسباب التعثر بدقة.</li>
+
+          <li>إسناد المعالجة لفرق محددة.</li>
+
+          <li>قياس أثر التدخل العاجل خلال فترة قصيرة.</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <div class="head">
+
+          <div class="bubble b5">📊</div>
+
+          <h3 class="title">بدائل المتابعة والتقويم</h3>
+
+        </div>
+
+        <p class="desc">حلول ترتبط بتحديث آليات القياس ودعم القرار.</p>
+
+        <ul>
+
+          <li>تحديث مؤشرات الأداء وفق الواقع الجديد.</li>
+
+          <li>زيادة دورية التقارير والمتابعة.</li>
+
+          <li>إعادة تحليل الفجوة بين المستهدف والمتحقق.</li>
+
+          <li>اعتماد قرارات تصحيحية مبنية على البيانات.</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <div class="head">
+
+          <div class="bubble b6">🤝</div>
+
+          <h3 class="title">بدائل الدعم والشراكات</h3>
+
+        </div>
+
+        <p class="desc">حلول توسع مصادر الإسناد الفني والمهني والتمويلي.</p>
+
+        <ul>
+
+          <li>بناء شراكات داعمة لتوفير الخبرات.</li>
+
+          <li>الاستفادة من جهات مساندة تقنية أو تدريبية.</li>
+
+          <li>تعزيز الموارد من خلال التعاون المؤسسي.</li>
+
+          <li>استثمار الممارسات الناجحة ونقل الخبرات.</li>
+
+        </ul>
+
+      </article>
+
+    </section>
+
+    <section class="footer">
+
+      <strong>خلاصة المخطط</strong>
+
+      <span>البدائل الجاهزة والمقترحات المرنة تعزز استدامة المبادرة، وتقلل أثر التعثر، وتدعم نجاح التنفيذ المؤسسي.</span>
+
+    </section>
+
+  </div>
+
+</body>
+
+</html>
