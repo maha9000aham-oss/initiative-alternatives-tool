@@ -8,7 +8,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>مخطط البدائل والمقترحات عند تعثر المبادرة</title>
+  <title>أداة البدائل والمقترحات عند تعثر المبادرة</title>
 
   <style>
 
@@ -18,9 +18,9 @@
 
       --card:#ffffff;
 
-      --primary:#123b6d;
+      --navy:#123b6d;
 
-      --secondary:#1d5ea8;
+      --navy2:#1d5ea8;
 
       --gold:#d4a24c;
 
@@ -28,7 +28,7 @@
 
       --muted:#6b7280;
 
-      --border:#dbe3ef;
+      --line:#dbe3ef;
 
       --green:#16a34a;
 
@@ -38,9 +38,13 @@
 
       --purple:#7c3aed;
 
+      --cyan:#0891b2;
+
+      --pink:#db2777;
+
       --shadow:0 14px 36px rgba(18,59,109,.12);
 
-      --radius:24px;
+      --radius:22px;
 
     }
 
@@ -52,7 +56,7 @@
 
       font-family:Tahoma,Arial,sans-serif;
 
-      background:linear-gradient(180deg,#eef4fb,#f9fbff);
+      background:linear-gradient(180deg,#edf3fb 0%,#f9fbff 100%);
 
       color:var(--text);
 
@@ -60,7 +64,7 @@
 
     .wrap{
 
-      width:min(1450px,95%);
+      width:min(1300px,95%);
 
       margin:24px auto 40px;
 
@@ -68,19 +72,19 @@
 
     .hero{
 
-      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      background:linear-gradient(135deg,var(--navy),var(--navy2));
 
       color:#fff;
 
-      border-radius:28px;
-
       padding:28px 24px;
 
-      text-align:center;
+      border-radius:28px;
 
       box-shadow:var(--shadow);
 
-      margin-bottom:24px;
+      text-align:center;
+
+      margin-bottom:20px;
 
     }
 
@@ -88,7 +92,7 @@
 
       margin:0 0 8px;
 
-      font-size:clamp(28px,4vw,46px);
+      font-size:clamp(28px,4vw,44px);
 
       line-height:1.4;
 
@@ -98,155 +102,153 @@
 
       margin:0;
 
-      color:#eaf2ff;
+      color:#e8efff;
 
       font-size:16px;
-
-    }
-
-    .center-box{
-
-      background:linear-gradient(135deg,#fff7e8,#ffffff);
-
-      border:2px solid rgba(212,162,76,.35);
-
-      border-radius:26px;
-
-      padding:22px;
-
-      text-align:center;
-
-      box-shadow:var(--shadow);
-
-      margin:0 auto 26px;
-
-      width:min(760px,100%);
-
-      position:relative;
-
-      z-index:2;
-
-    }
-
-    .center-box .icon{
-
-      font-size:42px;
-
-      margin-bottom:8px;
-
-    }
-
-    .center-box h2{
-
-      margin:0 0 8px;
-
-      color:var(--primary);
-
-      font-size:28px;
-
-    }
-
-    .center-box p{
-
-      margin:0;
-
-      color:var(--muted);
 
       line-height:1.9;
 
     }
 
-    .diagram{
-
-      position:relative;
+    .top-tools{
 
       display:grid;
 
-      grid-template-columns:repeat(2,1fr);
+      grid-template-columns:1.2fr auto auto;
 
-      gap:18px;
+      gap:12px;
 
-    }
+      margin-bottom:18px;
 
-    .diagram::before{
-
-      content:"";
-
-      position:absolute;
-
-      top:-18px;
-
-      left:50%;
-
-      width:4px;
-
-      height:42px;
-
-      transform:translateX(-50%);
-
-      background:linear-gradient(180deg,var(--gold),var(--secondary));
-
-      border-radius:999px;
+      align-items:center;
 
     }
 
-    .card{
+    .search-box input{
 
-      background:var(--card);
+      width:100%;
 
-      border:1px solid var(--border);
+      padding:14px 16px;
 
-      border-radius:24px;
+      border:1px solid var(--line);
+
+      border-radius:16px;
+
+      background:#fff;
+
+      font-size:15px;
+
+      box-shadow:var(--shadow);
+
+    }
+
+    .tool-btn{
+
+      border:none;
+
+      padding:14px 18px;
+
+      border-radius:16px;
+
+      cursor:pointer;
+
+      font:inherit;
+
+      font-weight:700;
+
+      background:#fff;
+
+      color:var(--navy);
+
+      border:1px solid var(--line);
+
+      box-shadow:var(--shadow);
+
+      white-space:nowrap;
+
+    }
+
+    .tool-btn.primary{
+
+      background:linear-gradient(135deg,var(--gold),#e1bc72);
+
+      color:#fff;
+
+      border:none;
+
+    }
+
+    .intro{
+
+      background:#fff;
+
+      border:1px solid var(--line);
+
+      border-radius:22px;
 
       padding:18px;
 
       box-shadow:var(--shadow);
 
-      position:relative;
+      margin-bottom:18px;
+
+      line-height:1.9;
+
+      color:var(--muted);
+
+    }
+
+    .accordion{
+
+      display:grid;
+
+      gap:14px;
+
+    }
+
+    .item{
+
+      background:var(--card);
+
+      border:1px solid var(--line);
+
+      border-radius:22px;
+
+      box-shadow:var(--shadow);
 
       overflow:hidden;
 
-      min-height:220px;
-
     }
 
-    .card::after{
+    .item-header{
 
-      content:"";
+      width:100%;
 
-      position:absolute;
+      border:none;
 
-      inset:0;
+      background:#fff;
 
-      background:linear-gradient(180deg,rgba(18,59,109,.03),transparent 36%);
-
-      pointer-events:none;
-
-    }
-
-    .head{
+      padding:18px;
 
       display:flex;
 
       align-items:center;
 
-      gap:12px;
+      gap:14px;
 
-      margin-bottom:10px;
+      cursor:pointer;
 
-      position:relative;
-
-      z-index:1;
+      text-align:right;
 
     }
 
-    .bubble{
+    .icon{
 
-      width:56px;
+      width:58px;
 
-      height:56px;
+      height:58px;
 
-      min-width:56px;
+      min-width:58px;
 
       border-radius:18px;
 
@@ -260,57 +262,199 @@
 
       font-weight:700;
 
-      box-shadow:0 10px 24px rgba(0,0,0,.10);
+      box-shadow:0 10px 22px rgba(0,0,0,.12);
 
     }
 
-    .b1{background:linear-gradient(135deg,var(--green),#34d399)}
+    .c1{background:linear-gradient(135deg,var(--green),#4ade80)}
 
-    .b2{background:linear-gradient(135deg,var(--orange),#fb923c)}
+    .c2{background:linear-gradient(135deg,var(--orange),#fb923c)}
 
-    .b3{background:linear-gradient(135deg,var(--purple),#a78bfa)}
+    .c3{background:linear-gradient(135deg,var(--purple),#a78bfa)}
 
-    .b4{background:linear-gradient(135deg,var(--red),#f87171)}
+    .c4{background:linear-gradient(135deg,var(--red),#f87171)}
 
-    .b5{background:linear-gradient(135deg,var(--secondary),#60a5fa)}
+    .c5{background:linear-gradient(135deg,var(--cyan),#38bdf8)}
 
-    .b6{background:linear-gradient(135deg,var(--gold),#e7c47c); color:#fff}
+    .c6{background:linear-gradient(135deg,var(--pink),#f472b6)}
 
-    .title{
+    .head-text{
 
-      margin:0;
+      flex:1;
 
-      color:var(--primary);
+      min-width:0;
 
-      font-size:21px;
+    }
+
+    .head-text h2{
+
+      margin:0 0 4px;
+
+      font-size:22px;
+
+      color:var(--navy);
 
       line-height:1.5;
 
-      font-weight:700;
-
     }
 
-    .desc{
+    .head-text p{
 
-      position:relative;
-
-      z-index:1;
-
-      margin:0 0 8px;
+      margin:0;
 
       color:var(--muted);
 
       font-size:14px;
 
-      line-height:1.9;
+    }
+
+    .count-badge{
+
+      background:#eef5ff;
+
+      color:var(--navy2);
+
+      border:1px solid #d8e7fb;
+
+      padding:6px 10px;
+
+      border-radius:999px;
+
+      font-size:12px;
+
+      font-weight:700;
+
+      margin-left:6px;
+
+    }
+
+    .toggle{
+
+      font-size:28px;
+
+      color:var(--navy);
+
+      width:32px;
+
+      text-align:center;
+
+      font-weight:700;
+
+    }
+
+    .item-content{
+
+      display:none;
+
+      padding:0 18px 18px;
+
+      background:linear-gradient(180deg,#fff, #fbfdff);
+
+      border-top:1px solid var(--line);
+
+    }
+
+    .item.active .item-content{
+
+      display:block;
+
+    }
+
+    .item.active .toggle{
+
+      content:"−";
+
+    }
+
+    .content-tools{
+
+      display:flex;
+
+      gap:10px;
+
+      justify-content:flex-start;
+
+      flex-wrap:wrap;
+
+      padding-top:14px;
+
+      margin-bottom:12px;
+
+    }
+
+    .mini-btn{
+
+      border:none;
+
+      padding:10px 12px;
+
+      border-radius:12px;
+
+      cursor:pointer;
+
+      font:inherit;
+
+      font-size:13px;
+
+      font-weight:700;
+
+      background:#eef5ff;
+
+      color:var(--navy);
+
+    }
+
+    .sections{
+
+      display:grid;
+
+      grid-template-columns:1fr 1fr;
+
+      gap:14px;
+
+    }
+
+    .box{
+
+      border:1px solid var(--line);
+
+      border-radius:18px;
+
+      padding:14px;
+
+      background:#fff;
+
+      min-height:100%;
+
+    }
+
+    .box h3{
+
+      margin:0 0 10px;
+
+      font-size:18px;
+
+      color:var(--navy);
+
+    }
+
+    .box.alts{
+
+      background:#f8fbff;
+
+      border-right:5px solid var(--gold);
+
+    }
+
+    .box.props{
+
+      background:#fbfffc;
+
+      border-right:5px solid var(--green);
 
     }
 
     ul{
-
-      position:relative;
-
-      z-index:1;
 
       margin:0;
 
@@ -320,7 +464,7 @@
 
     li{
 
-      margin-bottom:6px;
+      margin-bottom:8px;
 
       line-height:1.9;
 
@@ -328,11 +472,17 @@
 
     }
 
+    .copy-area{
+
+      display:none;
+
+    }
+
     .footer{
 
-      margin-top:26px;
+      margin-top:24px;
 
-      background:linear-gradient(135deg,var(--primary),#0c2a4b);
+      background:linear-gradient(135deg,var(--navy),#0c2a4b);
 
       color:#fff;
 
@@ -364,11 +514,25 @@
 
     }
 
-    @media(max-width:950px){
+    .hidden{
 
-      .diagram{grid-template-columns:1fr}
+      display:none !important;
 
-      .diagram::before{display:none}
+    }
+
+    @media(max-width:980px){
+
+      .top-tools{
+
+        grid-template-columns:1fr;
+
+      }
+
+      .sections{
+
+        grid-template-columns:1fr;
+
+      }
 
     }
 
@@ -376,7 +540,11 @@
 
       body{background:#fff}
 
-      .hero,.card,.center-box,.footer{box-shadow:none}
+      .hero,.item,.intro,.footer,.search-box input,.tool-btn{box-shadow:none}
+
+      .top-tools,.content-tools{display:none}
+
+      .item-content{display:block !important}
 
       .wrap{width:100%;margin:0}
 
@@ -392,183 +560,883 @@
 
     <section class="hero">
 
-      <h1>مخطط البدائل والمقترحات عند تعثر المبادرة</h1>
+      <h1>أداة البدائل والمقترحات عند تعثر المبادرة</h1>
 
-      <p>منظومة حلول مرنة تضمن استمرارية العمل وتقليل أثر المخاطر وتسريع المعالجة</p>
-
-    </section>
-
-    <section class="center-box">
-
-      <div class="icon">⚙️</div>
-
-      <h2>عند تعثر المبادرة</h2>
-
-      <p>
-
-        يتم تفعيل بدائل تشغيلية ومقترحات تطويرية مرنة وفق طبيعة التعثر، بهدف المحافظة على الاستمرارية،
-
-        ورفع الكفاءة، وتسريع المعالجة، وتقليل الفجوة بين المستهدف والمتحقق.
-
-      </p>
+      <p>منظومة تفاعلية لعرض البدائل الفورية والمقترحات التطويرية الجديدة لضمان استمرارية العمل وتقليل أثر التعثر ورفع كفاءة المعالجة</p>
 
     </section>
 
-    <section class="diagram">
+    <section class="top-tools">
 
-      <article class="card">
+      <div class="search-box">
 
-        <div class="head">
+        <input type="text" id="searchInput" placeholder="ابحثي عن مجال أو بديل أو مقترح..." onkeyup="filterItems()">
 
-          <div class="bubble b1">🗓️</div>
+      </div>
 
-          <h3 class="title">بدائل التنفيذ والجدولة</h3>
+      <button class="tool-btn primary" onclick="toggleAll(true)">فتح الكل</button>
+
+      <button class="tool-btn" onclick="toggleAll(false)">إغلاق الكل</button>
+
+    </section>
+
+    <section class="intro">
+
+      عند ظهور مؤشرات تعثر في المبادرة، يتم الرجوع إلى هذه الأداة لاختيار البدائل المناسبة وتفعيل المقترحات التطويرية وفق طبيعة التعثر، بما يحقق الاستمرارية، ويرفع الكفاءة، ويعزز جودة التنفيذ، ويدعم اتخاذ القرار السريع المبني على المعالجة المنهجية.
+
+    </section>
+
+    <section class="accordion" id="accordion">
+
+      <article class="item" data-search="التقنية أدوات تقنية منصة رقمية نظام دعم فني تشغيل إلكتروني">
+
+        <button class="item-header" onclick="toggleItem(this)">
+
+          <div class="icon c1">💻</div>
+
+          <div class="head-text">
+
+            <h2>المجال التقني</h2>
+
+            <p>بدائل ومقترحات مرتبطة بالمنصات والأنظمة والأدوات الرقمية</p>
+
+          </div>
+
+          <span class="count-badge">20 خيارًا</span>
+
+          <span class="toggle">+</span>
+
+        </button>
+
+        <div class="item-content">
+
+          <div class="content-tools">
+
+            <button class="mini-btn" onclick="copySection(this)">نسخ المجال</button>
+
+          </div>
+
+          <div class="sections">
+
+            <div class="box alts">
+
+              <h3>بدائل فورية</h3>
+
+              <ul>
+
+                <li>استبدال المنصة الحالية بمنصة أكثر استقرارًا.</li>
+
+                <li>التحول إلى نسخة ويب مبسطة بدل النظام الكامل.</li>
+
+                <li>استخدام نماذج رقمية خفيفة بدل الأنظمة المعقدة.</li>
+
+                <li>اعتماد نسخة تجريبية محسنة قبل التوسع الكامل.</li>
+
+                <li>تحويل بعض الخدمات إلى تنفيذ يدوي مؤقتًا.</li>
+
+                <li>تقسيم الخدمات التقنية إلى مراحل مستقلة.</li>
+
+                <li>استخدام أدوات مجانية مؤقتة عند تعثر الاشتراكات.</li>
+
+                <li>استبدال الاستضافة الحالية باستضافة أسرع.</li>
+
+                <li>تقليل العناصر البصرية الثقيلة لتسريع الأداء.</li>
+
+                <li>إتاحة نسخة احتياطية بديلة تعمل دون اتصال كامل.</li>
+
+              </ul>
+
+            </div>
+
+            <div class="box props">
+
+              <h3>مقترحات تطويرية</h3>
+
+              <ul>
+
+                <li>بناء لوحة تحكم موحدة لجميع الأدوات.</li>
+
+                <li>إضافة نظام تنبيهات تلقائي للمشكلات الفنية.</li>
+
+                <li>تطوير سجل أعطال وتحليلات دورية.</li>
+
+                <li>إدماج تقنيات الذكاء الاصطناعي في الدعم الفني.</li>
+
+                <li>إطلاق تطبيق جوال مساند للخدمات الأساسية.</li>
+
+                <li>تفعيل نسخ احتياطية يومية تلقائية.</li>
+
+                <li>تحسين تجربة المستخدم وفق نتائج الاستخدام.</li>
+
+                <li>إعداد خطة صيانة وقائية شهرية.</li>
+
+                <li>ربط الأدوات التقنية بمؤشرات الأداء مباشرة.</li>
+
+                <li>إضافة نظام صلاحيات أكثر مرونة وأمانًا.</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <textarea class="copy-area">المجال التقني
+
+بدائل فورية:
+
+استبدال المنصة الحالية بمنصة أكثر استقرارًا.
+
+التحول إلى نسخة ويب مبسطة بدل النظام الكامل.
+
+استخدام نماذج رقمية خفيفة بدل الأنظمة المعقدة.
+
+اعتماد نسخة تجريبية محسنة قبل التوسع الكامل.
+
+تحويل بعض الخدمات إلى تنفيذ يدوي مؤقتًا.
+
+تقسيم الخدمات التقنية إلى مراحل مستقلة.
+
+استخدام أدوات مجانية مؤقتة عند تعثر الاشتراكات.
+
+استبدال الاستضافة الحالية باستضافة أسرع.
+
+تقليل العناصر البصرية الثقيلة لتسريع الأداء.
+
+إتاحة نسخة احتياطية بديلة تعمل دون اتصال كامل.
+
+مقترحات تطويرية:
+
+بناء لوحة تحكم موحدة لجميع الأدوات.
+
+إضافة نظام تنبيهات تلقائي للمشكلات الفنية.
+
+تطوير سجل أعطال وتحليلات دورية.
+
+إدماج تقنيات الذكاء الاصطناعي في الدعم الفني.
+
+إطلاق تطبيق جوال مساند للخدمات الأساسية.
+
+تفعيل نسخ احتياطية يومية تلقائية.
+
+تحسين تجربة المستخدم وفق نتائج الاستخدام.
+
+إعداد خطة صيانة وقائية شهرية.
+
+ربط الأدوات التقنية بمؤشرات الأداء مباشرة.
+
+إضافة نظام صلاحيات أكثر مرونة وأمانًا.</textarea>
 
         </div>
-
-        <p class="desc">حلول مرتبطة بإعادة تنظيم المسار التنفيذي للمبادرة.</p>
-
-        <ul>
-
-          <li>تعديل آلية التنفيذ وفق المستجدات.</li>
-
-          <li>إعادة جدولة المراحل والأولويات.</li>
-
-          <li>تقليص نطاق التطبيق مرحليًا.</li>
-
-          <li>إطلاق نسخة تجريبية محسنة قبل التوسع الكامل.</li>
-
-        </ul>
 
       </article>
 
-      <article class="card">
+      <article class="item" data-search="التدريب تمكين تأهيل مهارات رقمية ورش شرح مستفيدين معلمات طالبات">
 
-        <div class="head">
+        <button class="item-header" onclick="toggleItem(this)">
 
-          <div class="bubble b2">💻</div>
+          <div class="icon c2">🎓</div>
 
-          <h3 class="title">بدائل تقنية وتشغيلية</h3>
+          <div class="head-text">
+
+            <h2>مجال التدريب والتمكين</h2>
+
+            <p>بدائل ومقترحات خاصة برفع الجاهزية وتطوير المهارات</p>
+
+          </div>
+
+          <span class="count-badge">20 خيارًا</span>
+
+          <span class="toggle">+</span>
+
+        </button>
+
+        <div class="item-content">
+
+          <div class="content-tools">
+
+            <button class="mini-btn" onclick="copySection(this)">نسخ المجال</button>
+
+          </div>
+
+          <div class="sections">
+
+            <div class="box alts">
+
+              <h3>بدائل فورية</h3>
+
+              <ul>
+
+                <li>استبدال التدريب الحضوري بتدريب افتراضي مباشر.</li>
+
+                <li>توفير فيديوهات قصيرة بدل الورش الطويلة.</li>
+
+                <li>إعداد دليل استخدام مبسط بصيغة PDF.</li>
+
+                <li>تنفيذ تدريب مصغر حسب الفئة المستهدفة.</li>
+
+                <li>تحديد سفراء دعم من داخل المدرسة.</li>
+
+                <li>إعادة جدولة التدريب وفق الوقت المتاح.</li>
+
+                <li>الاعتماد على التدريب الفردي للحالات الحرجة.</li>
+
+                <li>تحويل التدريب إلى وحدات قصيرة متتابعة.</li>
+
+                <li>استخدام أمثلة تطبيقية مباشرة بدل الشرح النظري.</li>
+
+                <li>إتاحة تسجيلات التدريب للرجوع إليها لاحقًا.</li>
+
+              </ul>
+
+            </div>
+
+            <div class="box props">
+
+              <h3>مقترحات تطويرية</h3>
+
+              <ul>
+
+                <li>بناء مسارات تدريبية حسب الدور الوظيفي.</li>
+
+                <li>إضافة اختبارات قصيرة بعد كل تدريب.</li>
+
+                <li>تقديم شهادات إنجاز رقمية لتحفيز المشاركة.</li>
+
+                <li>إنشاء بنك أسئلة للمشكلات المتكررة.</li>
+
+                <li>تفعيل قياس أثر التدريب قبل وبعد التنفيذ.</li>
+
+                <li>بناء مجتمع تعلم مهني رقمي داعم.</li>
+
+                <li>إعداد حقيبة تدريبية موحدة قابلة للتحديث.</li>
+
+                <li>ربط التدريب بخطة التحسين المؤسسية.</li>
+
+                <li>تقديم جلسات دعم متقدمة للمتميزين.</li>
+
+                <li>اعتماد تدريب دوري مستمر بدل التدريب الموسمي.</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <textarea class="copy-area">مجال التدريب والتمكين
+
+بدائل فورية:
+
+استبدال التدريب الحضوري بتدريب افتراضي مباشر.
+
+توفير فيديوهات قصيرة بدل الورش الطويلة.
+
+إعداد دليل استخدام مبسط بصيغة PDF.
+
+تنفيذ تدريب مصغر حسب الفئة المستهدفة.
+
+تحديد سفراء دعم من داخل المدرسة.
+
+إعادة جدولة التدريب وفق الوقت المتاح.
+
+الاعتماد على التدريب الفردي للحالات الحرجة.
+
+تحويل التدريب إلى وحدات قصيرة متتابعة.
+
+استخدام أمثلة تطبيقية مباشرة بدل الشرح النظري.
+
+إتاحة تسجيلات التدريب للرجوع إليها لاحقًا.
+
+مقترحات تطويرية:
+
+بناء مسارات تدريبية حسب الدور الوظيفي.
+
+إضافة اختبارات قصيرة بعد كل تدريب.
+
+تقديم شهادات إنجاز رقمية لتحفيز المشاركة.
+
+إنشاء بنك أسئلة للمشكلات المتكررة.
+
+تفعيل قياس أثر التدريب قبل وبعد التنفيذ.
+
+بناء مجتمع تعلم مهني رقمي داعم.
+
+إعداد حقيبة تدريبية موحدة قابلة للتحديث.
+
+ربط التدريب بخطة التحسين المؤسسية.
+
+تقديم جلسات دعم متقدمة للمتميزين.
+
+اعتماد تدريب دوري مستمر بدل التدريب الموسمي.</textarea>
 
         </div>
-
-        <p class="desc">خيارات تقنية بديلة عند ضعف الكفاءة أو ارتفاع التعقيد.</p>
-
-        <ul>
-
-          <li>استبدال الأدوات التقنية بأدوات أكثر كفاءة.</li>
-
-          <li>التحول إلى نماذج رقمية أبسط عند الحاجة.</li>
-
-          <li>تفعيل أدوات دعم فني أسرع وأكثر فاعلية.</li>
-
-          <li>تحديث بيئة العمل الرقمية بما يضمن الاستقرار.</li>
-
-        </ul>
 
       </article>
 
-      <article class="card">
+      <article class="item" data-search="التواصل إعلام رسائل تنبيهات أولياء أمور قنوات نشر اجتماعات">
 
-        <div class="head">
+        <button class="item-header" onclick="toggleItem(this)">
 
-          <div class="bubble b3">👥</div>
+          <div class="icon c3">📣</div>
 
-          <h3 class="title">بدائل الموارد البشرية والتمكين</h3>
+          <div class="head-text">
+
+            <h2>مجال التواصل والإعلام</h2>
+
+            <p>بدائل ومقترحات مرتبطة بالتوعية والتواصل المؤسسي ونشر الرسائل</p>
+
+          </div>
+
+          <span class="count-badge">20 خيارًا</span>
+
+          <span class="toggle">+</span>
+
+        </button>
+
+        <div class="item-content">
+
+          <div class="content-tools">
+
+            <button class="mini-btn" onclick="copySection(this)">نسخ المجال</button>
+
+          </div>
+
+          <div class="sections">
+
+            <div class="box alts">
+
+              <h3>بدائل فورية</h3>
+
+              <ul>
+
+                <li>استخدام مجموعات التواصل الرسمية بدل القنوات الأقل فاعلية.</li>
+
+                <li>استبدال الرسائل النصية بالعروض المرئية المختصرة.</li>
+
+                <li>تنفيذ اجتماعات تعريفية قصيرة بدل اللقاءات المطولة.</li>
+
+                <li>استخدام الملصقات الرقمية داخل المدرسة.</li>
+
+                <li>تفعيل الإذاعة المدرسية لنشر الرسائل الأساسية.</li>
+
+                <li>إعادة صياغة الرسائل لتكون أكثر وضوحًا وإيجازًا.</li>
+
+                <li>تقسيم الرسائل حسب الفئات المستهدفة.</li>
+
+                <li>استخدام البريد الإلكتروني الرسمي للحالات المهمة.</li>
+
+                <li>إرسال تذكيرات دورية بجدول ثابت.</li>
+
+                <li>اعتماد قنوات بديلة عند ضعف الاستجابة.</li>
+
+              </ul>
+
+            </div>
+
+            <div class="box props">
+
+              <h3>مقترحات تطويرية</h3>
+
+              <ul>
+
+                <li>إنشاء مركز إشعارات موحد للمبادرة.</li>
+
+                <li>جدولة الرسائل إعلاميًا بشكل تلقائي.</li>
+
+                <li>تصميم هوية إعلامية موحدة للمبادرة.</li>
+
+                <li>إنتاج محتوى بصري قصير عالي الجاذبية.</li>
+
+                <li>إضافة روبوت رد تلقائي للأسئلة الشائعة.</li>
+
+                <li>قياس أثر الرسائل على التفاعل الدوري.</li>
+
+                <li>إنشاء صفحة هبوط تعريفية بالمبادرة.</li>
+
+                <li>تخصيص قنوات اتصال للطوارئ التشغيلية.</li>
+
+                <li>إعداد خطة اتصال بديلة عند الأزمات.</li>
+
+                <li>بناء سجل تواصل موثق يمكن الرجوع إليه.</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <textarea class="copy-area">مجال التواصل والإعلام
+
+بدائل فورية:
+
+استخدام مجموعات التواصل الرسمية بدل القنوات الأقل فاعلية.
+
+استبدال الرسائل النصية بالعروض المرئية المختصرة.
+
+تنفيذ اجتماعات تعريفية قصيرة بدل اللقاءات المطولة.
+
+استخدام الملصقات الرقمية داخل المدرسة.
+
+تفعيل الإذاعة المدرسية لنشر الرسائل الأساسية.
+
+إعادة صياغة الرسائل لتكون أكثر وضوحًا وإيجازًا.
+
+تقسيم الرسائل حسب الفئات المستهدفة.
+
+استخدام البريد الإلكتروني الرسمي للحالات المهمة.
+
+إرسال تذكيرات دورية بجدول ثابت.
+
+اعتماد قنوات بديلة عند ضعف الاستجابة.
+
+مقترحات تطويرية:
+
+إنشاء مركز إشعارات موحد للمبادرة.
+
+جدولة الرسائل إعلاميًا بشكل تلقائي.
+
+تصميم هوية إعلامية موحدة للمبادرة.
+
+إنتاج محتوى بصري قصير عالي الجاذبية.
+
+إضافة روبوت رد تلقائي للأسئلة الشائعة.
+
+قياس أثر الرسائل على التفاعل الدوري.
+
+إنشاء صفحة هبوط تعريفية بالمبادرة.
+
+تخصيص قنوات اتصال للطوارئ التشغيلية.
+
+إعداد خطة اتصال بديلة عند الأزمات.
+
+بناء سجل تواصل موثق يمكن الرجوع إليه.</textarea>
 
         </div>
-
-        <p class="desc">حلول تعالج جوانب الجاهزية البشرية والأدوار التنفيذية.</p>
-
-        <ul>
-
-          <li>إعادة توزيع الموارد البشرية والمهام.</li>
-
-          <li>تحديد بدائل جاهزة لشاغلي الأدوار الحرجة.</li>
-
-          <li>تكثيف التدريب والدعم الفني للمستفيدين.</li>
-
-          <li>رفع الجاهزية التشغيلية بتمكين فرق العمل.</li>
-
-        </ul>
 
       </article>
 
-      <article class="card">
+      <article class="item" data-search="القياس تقويم مؤشرات استبانة تقارير تحليل بيانات أثر متابعة">
 
-        <div class="head">
+        <button class="item-header" onclick="toggleItem(this)">
 
-          <div class="bubble b4">🚨</div>
+          <div class="icon c4">📊</div>
 
-          <h3 class="title">خطة الإنقاذ العاجلة</h3>
+          <div class="head-text">
+
+            <h2>مجال القياس والتقويم</h2>
+
+            <p>بدائل ومقترحات لتحديث أدوات القياس وتحسين جودة التحليل واتخاذ القرار</p>
+
+          </div>
+
+          <span class="count-badge">20 خيارًا</span>
+
+          <span class="toggle">+</span>
+
+        </button>
+
+        <div class="item-content">
+
+          <div class="content-tools">
+
+            <button class="mini-btn" onclick="copySection(this)">نسخ المجال</button>
+
+          </div>
+
+          <div class="sections">
+
+            <div class="box alts">
+
+              <h3>بدائل فورية</h3>
+
+              <ul>
+
+                <li>استبدال أداة القياس الحالية باستبانة سريعة مختصرة.</li>
+
+                <li>استخدام المقابلات القصيرة عند ضعف الاستجابة الرقمية.</li>
+
+                <li>تقليل عدد المؤشرات إلى المؤشرات الحرجة فقط.</li>
+
+                <li>الاعتماد على تقارير يدوية مرحلية مؤقتة.</li>
+
+                <li>تكرار القياس على فترات أقصر.</li>
+
+                <li>مقارنة نتائج مرحلتين فقط عند محدودية البيانات.</li>
+
+                <li>استخدام بطاقات ملاحظة مباشرة في الميدان.</li>
+
+                <li>قياس الأثر على عينة محددة أولًا.</li>
+
+                <li>توحيد نماذج جمع البيانات لتقليل الأخطاء.</li>
+
+                <li>إعادة تعريف المؤشرات غير الواضحة.</li>
+
+              </ul>
+
+            </div>
+
+            <div class="box props">
+
+              <h3>مقترحات تطويرية</h3>
+
+              <ul>
+
+                <li>بناء لوحة مؤشرات لحظية للمبادرة.</li>
+
+                <li>إضافة تحليل زمني يقارن الفترات المختلفة.</li>
+
+                <li>تصنيف المؤشرات إلى كمية ونوعية بصورة منهجية.</li>
+
+                <li>إدماج التحليلات الذكية في قراءة النتائج.</li>
+
+                <li>إنشاء تقارير تلقائية شهرية وختامية.</li>
+
+                <li>قياس فجوة المستهدف والمتحقق آليًا.</li>
+
+                <li>إضافة تنبؤات مبكرة لاحتمالات التعثر.</li>
+
+                <li>ربط نتائج القياس بخطط التحسين مباشرة.</li>
+
+                <li>اعتماد مؤشرات رضا متعددة المستويات.</li>
+
+                <li>توثيق الشواهد الداعمة لكل تقرير.</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <textarea class="copy-area">مجال القياس والتقويم
+
+بدائل فورية:
+
+استبدال أداة القياس الحالية باستبانة سريعة مختصرة.
+
+استخدام المقابلات القصيرة عند ضعف الاستجابة الرقمية.
+
+تقليل عدد المؤشرات إلى المؤشرات الحرجة فقط.
+
+الاعتماد على تقارير يدوية مرحلية مؤقتة.
+
+تكرار القياس على فترات أقصر.
+
+مقارنة نتائج مرحلتين فقط عند محدودية البيانات.
+
+استخدام بطاقات ملاحظة مباشرة في الميدان.
+
+قياس الأثر على عينة محددة أولًا.
+
+توحيد نماذج جمع البيانات لتقليل الأخطاء.
+
+إعادة تعريف المؤشرات غير الواضحة.
+
+مقترحات تطويرية:
+
+بناء لوحة مؤشرات لحظية للمبادرة.
+
+إضافة تحليل زمني يقارن الفترات المختلفة.
+
+تصنيف المؤشرات إلى كمية ونوعية بصورة منهجية.
+
+إدماج التحليلات الذكية في قراءة النتائج.
+
+إنشاء تقارير تلقائية شهرية وختامية.
+
+قياس فجوة المستهدف والمتحقق آليًا.
+
+إضافة تنبؤات مبكرة لاحتمالات التعثر.
+
+ربط نتائج القياس بخطط التحسين مباشرة.
+
+اعتماد مؤشرات رضا متعددة المستويات.
+
+توثيق الشواهد الداعمة لكل تقرير.</textarea>
 
         </div>
-
-        <p class="desc">إجراءات سريعة بزمن محدد ومسؤوليات واضحة عند ارتفاع مستوى التعثر.</p>
-
-        <ul>
-
-          <li>اعتماد خطة إنقاذ تشغيلية عاجلة.</li>
-
-          <li>تحديد أسباب التعثر بدقة.</li>
-
-          <li>إسناد المعالجة لفرق محددة.</li>
-
-          <li>قياس أثر التدخل العاجل خلال فترة قصيرة.</li>
-
-        </ul>
 
       </article>
 
-      <article class="card">
+      <article class="item" data-search="الموارد تمويل بشرية مهام توزيع شراكات ميزانية إمكانات">
 
-        <div class="head">
+        <button class="item-header" onclick="toggleItem(this)">
 
-          <div class="bubble b5">📊</div>
+          <div class="icon c5">🧩</div>
 
-          <h3 class="title">بدائل المتابعة والتقويم</h3>
+          <div class="head-text">
+
+            <h2>مجال الموارد والدعم المؤسسي</h2>
+
+            <p>بدائل ومقترحات لمعالجة التعثر المرتبط بالموارد البشرية والمالية والتنظيمية</p>
+
+          </div>
+
+          <span class="count-badge">20 خيارًا</span>
+
+          <span class="toggle">+</span>
+
+        </button>
+
+        <div class="item-content">
+
+          <div class="content-tools">
+
+            <button class="mini-btn" onclick="copySection(this)">نسخ المجال</button>
+
+          </div>
+
+          <div class="sections">
+
+            <div class="box alts">
+
+              <h3>بدائل فورية</h3>
+
+              <ul>
+
+                <li>إعادة توزيع المهام بين فريق العمل.</li>
+
+                <li>تقليص الأنشطة الثانوية مؤقتًا.</li>
+
+                <li>تفعيل كوادر بديلة للمهام الحرجة.</li>
+
+                <li>استخدام موارد المدرسة المتاحة بدل شراء أدوات جديدة.</li>
+
+                <li>تطبيق التنفيذ المرحلي لتقليل الضغط.</li>
+
+                <li>تقليل النطاق الجغرافي أو العددي للمستفيدين مؤقتًا.</li>
+
+                <li>إعادة تخصيص الوقت داخل الخطة التشغيلية.</li>
+
+                <li>الاستفادة من متطوعين أو داعمين داخليين.</li>
+
+                <li>تأجيل البنود الأقل أولوية لحين الاستقرار.</li>
+
+                <li>اعتماد مهام مشتركة بين أكثر من جهة تنفيذية.</li>
+
+              </ul>
+
+            </div>
+
+            <div class="box props">
+
+              <h3>مقترحات تطويرية</h3>
+
+              <ul>
+
+                <li>بناء خطة موارد بديلة للمواقف الطارئة.</li>
+
+                <li>إعداد مصفوفة صلاحيات ومسؤوليات أكثر وضوحًا.</li>
+
+                <li>تفعيل شراكات داعمة لتوفير الخبرات أو الموارد.</li>
+
+                <li>إنشاء قاعدة بيانات للكفاءات الداخلية.</li>
+
+                <li>تخصيص ميزانية تطويرية احتياطية.</li>
+
+                <li>إعداد نموذج متابعة للعبء التشغيلي.</li>
+
+                <li>ربط توزيع الموارد بمؤشرات الأداء.</li>
+
+                <li>بناء خطة استجابة مؤسسية سريعة للأزمات.</li>
+
+                <li>إدراج البدائل ضمن الخطة السنوية للمبادرة.</li>
+
+                <li>توثيق أثر كل بديل للاستفادة المستقبلية.</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <textarea class="copy-area">مجال الموارد والدعم المؤسسي
+
+بدائل فورية:
+
+إعادة توزيع المهام بين فريق العمل.
+
+تقليص الأنشطة الثانوية مؤقتًا.
+
+تفعيل كوادر بديلة للمهام الحرجة.
+
+استخدام موارد المدرسة المتاحة بدل شراء أدوات جديدة.
+
+تطبيق التنفيذ المرحلي لتقليل الضغط.
+
+تقليل النطاق الجغرافي أو العددي للمستفيدين مؤقتًا.
+
+إعادة تخصيص الوقت داخل الخطة التشغيلية.
+
+الاستفادة من متطوعين أو داعمين داخليين.
+
+تأجيل البنود الأقل أولوية لحين الاستقرار.
+
+اعتماد مهام مشتركة بين أكثر من جهة تنفيذية.
+
+مقترحات تطويرية:
+
+بناء خطة موارد بديلة للمواقف الطارئة.
+
+إعداد مصفوفة صلاحيات ومسؤوليات أكثر وضوحًا.
+
+تفعيل شراكات داعمة لتوفير الخبرات أو الموارد.
+
+إنشاء قاعدة بيانات للكفاءات الداخلية.
+
+تخصيص ميزانية تطويرية احتياطية.
+
+إعداد نموذج متابعة للعبء التشغيلي.
+
+ربط توزيع الموارد بمؤشرات الأداء.
+
+بناء خطة استجابة مؤسسية سريعة للأزمات.
+
+إدراج البدائل ضمن الخطة السنوية للمبادرة.
+
+توثيق أثر كل بديل للاستفادة المستقبلية.</textarea>
 
         </div>
-
-        <p class="desc">حلول ترتبط بتحديث آليات القياس ودعم القرار.</p>
-
-        <ul>
-
-          <li>تحديث مؤشرات الأداء وفق الواقع الجديد.</li>
-
-          <li>زيادة دورية التقارير والمتابعة.</li>
-
-          <li>إعادة تحليل الفجوة بين المستهدف والمتحقق.</li>
-
-          <li>اعتماد قرارات تصحيحية مبنية على البيانات.</li>
-
-        </ul>
 
       </article>
 
-      <article class="card">
+      <article class="item" data-search="الاستدامة توسع تحسين مستمر تعميم نقل التجربة شراكات تطوير مستقبلي">
 
-        <div class="head">
+        <button class="item-header" onclick="toggleItem(this)">
 
-          <div class="bubble b6">🤝</div>
+          <div class="icon c6">🚀</div>
 
-          <h3 class="title">بدائل الدعم والشراكات</h3>
+          <div class="head-text">
+
+            <h2>مجال الاستدامة والتوسع</h2>
+
+            <p>بدائل ومقترحات للمحافظة على استمرارية المبادرة وتعزيز فرص النمو والتعميم</p>
+
+          </div>
+
+          <span class="count-badge">20 خيارًا</span>
+
+          <span class="toggle">+</span>
+
+        </button>
+
+        <div class="item-content">
+
+          <div class="content-tools">
+
+            <button class="mini-btn" onclick="copySection(this)">نسخ المجال</button>
+
+          </div>
+
+          <div class="sections">
+
+            <div class="box alts">
+
+              <h3>بدائل فورية</h3>
+
+              <ul>
+
+                <li>الاستمرار بنطاق محدود بدل التوقف الكامل.</li>
+
+                <li>تجميد التوسع مؤقتًا لحين استقرار النموذج الأساسي.</li>
+
+                <li>نقل بعض الأدوار إلى فرق أكثر جاهزية.</li>
+
+                <li>الإبقاء على الخدمات الأعلى أثرًا فقط.</li>
+
+                <li>إعادة ترتيب أولويات التوسع وفق الموارد.</li>
+
+                <li>تأجيل الإضافات الجديدة إلى مرحلة لاحقة.</li>
+
+                <li>الاكتفاء بالتشغيل الداخلي قبل التعميم الخارجي.</li>
+
+                <li>اعتماد تشغيل موسمي منظم إذا تعذر التشغيل الكامل.</li>
+
+                <li>تحويل بعض التوسعات إلى شراكات خارجية.</li>
+
+                <li>تطبيق نموذج نمو تدريجي بدل النمو السريع.</li>
+
+              </ul>
+
+            </div>
+
+            <div class="box props">
+
+              <h3>مقترحات تطويرية</h3>
+
+              <ul>
+
+                <li>بناء خطة استدامة سنوية واضحة.</li>
+
+                <li>إعداد خارطة طريق للتوسع المرحلي.</li>
+
+                <li>توثيق التجربة في دليل مؤسسي معتمد.</li>
+
+                <li>تدريب كوادر بديلة لضمان الاستمرارية.</li>
+
+                <li>إنشاء حزمة نقل تجربة لمدارس أخرى.</li>
+
+                <li>تطوير مؤشرات خاصة بالاستدامة والنمو.</li>
+
+                <li>إدماج المبادرة ضمن الخطة الاستراتيجية للمدرسة.</li>
+
+                <li>استقطاب شراكات نوعية للتوسع.</li>
+
+                <li>إجراء مراجعة سنوية للنموذج التشغيلي.</li>
+
+                <li>استشراف مبادرات جديدة منبثقة من التجربة.</li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <textarea class="copy-area">مجال الاستدامة والتوسع
+
+بدائل فورية:
+
+الاستمرار بنطاق محدود بدل التوقف الكامل.
+
+تجميد التوسع مؤقتًا لحين استقرار النموذج الأساسي.
+
+نقل بعض الأدوار إلى فرق أكثر جاهزية.
+
+الإبقاء على الخدمات الأعلى أثرًا فقط.
+
+إعادة ترتيب أولويات التوسع وفق الموارد.
+
+تأجيل الإضافات الجديدة إلى مرحلة لاحقة.
+
+الاكتفاء بالتشغيل الداخلي قبل التعميم الخارجي.
+
+اعتماد تشغيل موسمي منظم إذا تعذر التشغيل الكامل.
+
+تحويل بعض التوسعات إلى شراكات خارجية.
+
+تطبيق نموذج نمو تدريجي بدل النمو السريع.
+
+مقترحات تطويرية:
+
+بناء خطة استدامة سنوية واضحة.
+
+إعداد خارطة طريق للتوسع المرحلي.
+
+توثيق التجربة في دليل مؤسسي معتمد.
+
+تدريب كوادر بديلة لضمان الاستمرارية.
+
+إنشاء حزمة نقل تجربة لمدارس أخرى.
+
+تطوير مؤشرات خاصة بالاستدامة والنمو.
+
+إدماج المبادرة ضمن الخطة الاستراتيجية للمدرسة.
+
+استقطاب شراكات نوعية للتوسع.
+
+إجراء مراجعة سنوية للنموذج التشغيلي.
+
+استشراف مبادرات جديدة منبثقة من التجربة.</textarea>
 
         </div>
-
-        <p class="desc">حلول توسع مصادر الإسناد الفني والمهني والتمويلي.</p>
-
-        <ul>
-
-          <li>بناء شراكات داعمة لتوفير الخبرات.</li>
-
-          <li>الاستفادة من جهات مساندة تقنية أو تدريبية.</li>
-
-          <li>تعزيز الموارد من خلال التعاون المؤسسي.</li>
-
-          <li>استثمار الممارسات الناجحة ونقل الخبرات.</li>
-
-        </ul>
 
       </article>
 
@@ -576,13 +1444,71 @@
 
     <section class="footer">
 
-      <strong>خلاصة المخطط</strong>
+      <strong>خلاصة الأداة</strong>
 
-      <span>البدائل الجاهزة والمقترحات المرنة تعزز استدامة المبادرة، وتقلل أثر التعثر، وتدعم نجاح التنفيذ المؤسسي.</span>
+      <span>البدائل الفورية والمقترحات التطويرية المنظمة داخل مجالات تفاعلية تساعد على سرعة الاستجابة، وتقليل أثر التعثر، وتعزيز كفاءة اتخاذ القرار واستدامة المبادرة.</span>
 
     </section>
 
   </div>
+
+  <script>
+
+    function toggleItem(button){
+
+      const item = button.parentElement;
+
+      item.classList.toggle('active');
+
+      const toggle = button.querySelector('.toggle');
+
+      toggle.textContent = item.classList.contains('active') ? '−' : '+';
+
+    }
+
+    function toggleAll(open){
+
+      document.querySelectorAll('.item').forEach(item=>{
+
+        item.classList.toggle('active', open);
+
+        item.querySelector('.toggle').textContent = open ? '−' : '+';
+
+      });
+
+    }
+
+    function copySection(btn){
+
+      const area = btn.closest('.item-content').querySelector('.copy-area');
+
+      navigator.clipboard.writeText(area.value).then(()=>{
+
+        const old = btn.textContent;
+
+        btn.textContent = 'تم النسخ';
+
+        setTimeout(()=>btn.textContent = old, 1200);
+
+      });
+
+    }
+
+    function filterItems(){
+
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      document.querySelectorAll('.item').forEach(item=>{
+
+        const text = item.innerText.toLowerCase() + ' ' + item.dataset.search.toLowerCase();
+
+        item.classList.toggle('hidden', !text.includes(q));
+
+      });
+
+    }
+
+  </script>
 
 </body>
 
